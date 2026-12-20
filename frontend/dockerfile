@@ -1,0 +1,16 @@
+# Production image: dockerfile.prod
+# Dev image: bind-mount โค้ดที่ /app แล้วรัน next dev
+# node_modules อยู่ใน volume แยก เพื่อไม่ให้ mount จาก host ทับของใน image
+
+FROM node:26-bookworm
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
